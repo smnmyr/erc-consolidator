@@ -742,7 +742,8 @@ not incidental.
   economy's trick is never transferring the Art. 9 datum, so the regime
   attaching to its possession never fires. Both use architecture to
   avoid triggering a legal regime rather than to comply with one. This
-  is the strongest available support for the SH2 cross-panel case.
+  is the strongest available support for the legal analysis of the
+  islands.<!-- was: is the strongest available support for the SH2 cross-panel case. -->
 
 **Inverted.**
 
@@ -986,7 +987,10 @@ of the "Scaling Solid without hyperfinancialization" section above).
 - Study the panel: learn panel members' research areas; choose the
   panel deliberately (primary clearly CS/PE6; secondary panel
   possible).
-- Decision (2026-11-09): primary PE6, SH2 the only secondary panel;
+- **Decision (2026-11-16, supersedes 2026-11-09): PE6 only, no secondary
+  panel, not framed as interdisciplinary** (too risky; the panel can
+  still call on external expertise if it deems so). See B1 TODO 4.
+- Earlier decision (2026-11-09): primary PE6, SH2 the only secondary panel;
   present the proposal as interdisciplinary (legal, business, and
   economic analysis of the islands through HSG and FuSo) without
   moving it to a social sciences panel. See B1 TODO 4 for the reasons.
@@ -995,3 +999,60 @@ of the "Scaling Solid without hyperfinancialization" section above).
   **Vision (WHY) → Methods (HOW) → Results (WHAT) → Impact (WOW)**;
   his team shape for a CoG: 1 PI, 2 postdocs, 3 PhD students — close
   to our plan (2 postdocs, 3–4 PhDs, 1 engineer).
+
+## Framing decisions in the simplified B1 (PI, 26–27 Nov 2026)
+
+These come from the PI's edits of the NCP-response version (review-responses/B1-improved-structure-simplified.docx) and are not yet in draft/B1.docx.
+
+- **Objective order:** O1 societally required islands (known, detailed with the communities) -> O2 ISLANDS mechanisms -> O3 border translation (in tandem with O2) -> O4 theory of chosen guarantees (derived from the mechanisms) -> O5 validation through deployments.
+- **Island names:** Copyright Island (L), Supply Chain Island (S), Civic Media Island (M), Science Island (N), Industry Island (F).
+- **Why not one Web with all guarantees:** some guarantees contradict each other and most cost scalability because they need central coordination; the answer is careful architectural fragmentation, i.e., societally relevant NFP bundles guaranteed within islands that stay compatible through today's Web.
+- **The cost of a dropped guarantee does not vanish:** some entity carries it (archive, platform, court); where nobody did, the cost shows up in litigation.
+- **Border check:** triggered when a human or artificial agent follows a hyperlink into an island; it can record what the island's NFPs need. Example: the Copyright Island snapshots the state an agent saw, so a model provider cannot later deny having seen the content (non-repudiation).
+- **Supply chains:** DPP aggregates such as total CO2eq cannot be verified against the individual parties' confidential numbers; SMPC can do this and scales (PEP-LCA), but it is not part of the Web's architecture.
+- **Industry Island:** balanced on 27 Nov 2026: besides *static binding* it now pins interfaces to versions (*persistence*) and attests device identity (*credentials*), so that a changed installation surfaces as a visible failure; Figure 1 chips updated accordingly.
+- **Sounding board:** one member per island community (Empa, Nanopublication Association, a legal publisher or court, Siemens, a public social media operator); recorded in B2 Section 1.
+
+### Resolution of the 09:26 comments (27 Nov 2026)
+
+All 11 PI comments on the simplified B1 were resolved the same day (yellow in review-responses/B1-improved-structure-simplified.docx; removed text in snippets.txt Part I). Decisions worth keeping:
+
+- **Bidirectional links** are now sourced to Intermedia (Yankelovich, Haan, Meyrowitz, Drucker, IEEE Computer 21(1), 1988), the Brown IRIS system, as the canonical non-Nelson precedent.
+- **"The Web dropped these guarantees to scale [1, 2]" is verified:** the 1989 proposal demands "no central control or coordination" and lists data security and copyright enforcement as non-requirements of "secondary importance"; Fielding and Taylor (TOIT 2002) state that hypermedia data elements "cannot retain back-pointers" under anarchic scalability and that unavailable link targets must not block reading or authoring.
+- **The §2.1 litigation example** is the copyright pair (Munich Regional Court Nov 2025; NYT v. OpenAI), pulled forward from §2.4, which now refers back instead of repeating it.
+- **Attribution vs. anonymity:** the open problem is not coexistence per se (anonymous credentials settle a single showing) but whether references can carry accountable authorship without their resolutions becoming a linkable record of who read what.
+- **DPP framing:** a passport figure is an aggregate over confidential supplier numbers; the Web knows only references that disclose their target, so the figure is today taken on trust or audited by disclosure. SMPC provides the verified aggregate but runs beside the Web: its results are not resolvable references.
+- **§3 NFP definitions** (purpose binding, data sovereignty, attribution, verifiable credentials) left Part I; all four are covered in B2 (T4.1, Table 1 link classes, WP3 admission). Purpose binding keeps a one-clause gloss at its first use.
+- **Length:** Part I back at 5 pages + 18 lines (the PI's 09:26 baseline); abstract 1,996 characters. The remaining 18 lines need PI decisions on what else to cut.
+
+### 10:05 round (27 Nov 2026)
+
+The PI accepted the comment resolutions with polish (no cross-references between §2 subsections; *who* read *what* italicized). Two new comments, both resolved:
+
+- **"DPPs will extend to nearly all products" was imprecise.** The ESPR (Reg. 2024/1781) applies to nearly all physical goods — food, feed, medicines, and living organisms are permanently excluded — but DPP obligations arrive per product group through delegated acts (first working plan 2025–2030: steel, aluminium, apparel textiles; then furniture, tyres, mattresses). B1 now says "the DPP framework covers nearly all physical products, phased in by product group".
+- **HyperMCP citation pending acceptance.** The §2.6 sentence on the hypermedia principle carries a source-level TODO: cite Mayer, "Toward a Hypermedia-Driven Model Context Protocol: Exposing Tools through State-Sensitive Signifiers" (WWW 2027 target; listed as in preparation in ../snf-project-interop/proposal.bib) if it is accepted before submission.
+
+### Application note and CV marking (27 Nov 2026)
+
+- The Open Terms Archive application note moved from B1 (it sat at the end of the CV section) to B2 WP5 Island L, as a worked example plus the TikTok silent-correction case, both yellow. The 'Live/Subscription Links' phrase was rephrased because B2 defines no such link class; the original sentence is in snippets.txt Part J.
+- The entire CV in the B1 docx is marked yellow (tools/b1-docx/markcv.py) pending the PI's rework.
+- Lengths: B1 Part I 5 pages + 18 lines, CV 2 of 4 pages; B2 Part II 12 pages + 20 lines of 14.
+
+### 19:22 round (27 Nov 2026)
+
+The PI restructured b.4 (voice to "we/the team"; O2 now defines the link-class ladder itself; O3 renamed "Border checks"; contributions paragraph opens b.4). The leftover yellow (old O2 mechanisms bullet, O4 proofs sentence) moved out of B1; both are covered in B2 (T4.2/T4.3 and WP2). New in B1, all yellow: the O3 clause answering why references are upgraded at admission (an island must raise every admitted reference to its guarantee or one unraised link silently breaks the island-wide guarantee); O5 partner fills; DeRose (Hypertext '89) as the link-taxonomy source for the Classic Jumplinks ladder.
+
+**Internet Archive as Copyright Island partner:** proposed in O5 as the archival-side partner [TODO: confirm], with a court or legal publisher still carrying the legal side. Rationale: IA runs exactly the remedial machinery (Wayback, Memento) the island would make architectural, and has standing research-partnership practice (Archive-It, ARCH). Caveat: IA reads as the access-side party of the copyright community (Hachette v. IA, final 2024 against IA; UMG v. IA settled Oct 2025), so it should not be the island's rightsholder representative; pairing it with a court/publisher keeps the community balanced. Part I now 5 pages + 11 lines.
+
+### NGI / Open Internet Stack / NLnet (1 Dec 2026)
+
+- NGI (2018-2026): over 1,400 open-source projects (ngi.eu). NGI Zero funds (NLnet) closed; last Commons Fund call 1 June 2026. Successor: the Commission's Open Internet Stack (OIS), about €41M in the 2026 Horizon Europe Cluster 4 calls. NLnet runs Restack (€7M through 2030, €5k-50k grants, FOSS only, AI out of scope unless >1M users; next deadline 3 January 2027) and CodeSupply (software supply-chain metadata). Restack adds effort "to wrap the resulting innovation catalog into a coherent stack" (NLnet news, 31 Jan 2026).
+- Fit: NGI's portfolio is the European instance of B1's "stand-alone solutions" (Solid, Software Heritage, nanopublications, fediverse), and Restack names the assembly problem without a theory of which guarantees compose. Now in B1 §2.7 (one sentence, yellow) and B2 (Section 1 maintenance route, Island N border test, advisory board).
+- Nanoarguments (NGI0 Commons Fund, from April 2026, nanopub.net): bidirectional ActivityPub connector, threads "crystallize into persistent, machine-readable evidence records"; used in B2 as a running border between Island N and Island M.
+- Open: Swiss eligibility for Restack (the Commons Fund had SERI co-funding); the "Web 4.0 architectural framework" topic HORIZON-CL4-2026-04-HUMAN-02 is unread beyond its title. Software Heritage is the European persistence name if the Internet Archive's US base is a concern, but it does not archive legal texts.
+
+### Ibáñez et al. 2017 as precursor (2 Dec 2026)
+
+- Ibáñez, Simperl, Gandon, Story, "Redecentralizing the Web with Distributed Ledgers", IEEE Intelligent Systems 32(1):92-95, 2017 (open copy: inria.hal.science/hal-01560267). They expect ledgers "to appear organically to support different communities with different privacy, verifiability, and trust needs", call a universal ledger "utopic", propose the Web/Linked Data to interlink ledgers (minimal vocabulary: Member, Transaction, Block, SmartContract), and leave open combining ledgers with different "levels of privacy, trust, and performance" and choosing "the best combination of distributed ledgers for a given use case".
+- Differentiation used in B2 WP2: guarantees carried by references, not ledgers; descriptive links vs. typed link classes that resolve with a guarantee or fail visibly; no border translation; the open composition question is the object of the calculus. B1 §2.7 cites it as lineage.
+- Gandon is a PI co-author (AAMAS 2019), so he cannot be an independent advisory-board member.

@@ -1,0 +1,841 @@
+Text removed from B1 in the restructuring of 26 November 2026 (response to the NCP review of 25 November 2026)
+Source: draft/B1.docx, version of 16 November 2026 (the version the NCP commented).
+Each entry: where the text stood, why it was removed, then the text verbatim. '[...]' separates non-adjacent pieces from the same passage.
+Part A lists passages removed in the restructuring; Part B lists compressions made afterwards to stay within the page allowance.
+
+==============================================================================
+PART A. Removed in the restructuring
+==============================================================================
+
+## Section a, abstract
+Why: Replaced by an abstract that states the scientific problem and lists the objectives (NCP comments C1, C2, C5).
+
+The World Wide Web scaled to billions of users through architectural decisions that gave up stable
+references, versioning, and bidirectional links. Its downsides show where information has societal
+consequences: a fabricated audio clip of a party leader circulated, unverifiable, during Slovakia’s
+2023 pre-election silence; over half the URLs in UK parliamentary answers of 1997–2006 no longer
+resolved by 2007; a platform silently replaced its EU transparency report with a corrected version
+six months after publication; and copyright courts from Munich to New York must reconstruct online
+attribution trails. The Web’s architecture hence deferred, rather than avoided, the cost of
+coordination, and society now pays it. ISLANDS extends today’s Web with an architecture organized
+around non-functional properties (NFPs), e.g., persistence or attribution. Islands are bounded
+information spaces whose members choose the NFPs their context requires and provide them within each
+space, while islands stay interoperable and backwards-compatible through today’s Web’s low-
+coordination architecture. With affected communities, we first establish the islands society
+requires, starting from legal citation and copyright, supply-chain carbon accounting, public-
+interest social media, signed research claims, and fixed industrial installations. We then derive
+the link classes these islands need, from immutable, span-addressed versions to confidential links
+resolved by secure multi-party computation, and research how NFPs translate at island borders. Our
+central contribution is a theory of chosen guarantees that predicts which NFP bundles an island of a
+given size and threat model can hold, at what coordination cost. We embody it in an open reference
+architecture, validated with each island’s community. Together, our theory and architecture will
+give society an extended Web whose guarantees are chosen by the communities that require them, and
+on which courts, parliaments, and markets can rely.
+
+## Section a, panel note, second paragraph
+Why: Removed; the panel note now states only the panel choice (C6). Parts can return to the state of the art or to Section 5 if wanted.
+
+Two of the proposed islands and the agent layer are designed against European law: the legal-
+citation island together with legal practitioners, the social-media island against the data-access
+and transparency duties of the Digital Services Act, the interoperability duties of the Digital
+Markets Act, and the duties on influencer marketing and consumer reviews in the Digital Fairness Act
+that the Commission proposed in November 2026, and the agent layer against the same proposal's rules
+for automated systems that conclude contracts for consumers. Our analysis of the islands’
+stakeholders and incentives builds on legal scholarship on architecture as regulation, on RFC 9518's
+centralization analysis, and on the PI's published work on DSA auditing and transparency regulation,
+and it covers the business models, costs, and incentives that sustain each island. These analyses
+inform the design and evaluation of the islands; the research questions, methods, and deliverables
+are situated in computer science, and the proposal is submitted to PE6 without a secondary panel.
+
+## Part I §1, paragraph 1
+Why: Reworded in the new §1; the REST constraint list is glossed in the simplified version only.
+
+which enabled explosive adoption but sacrificed stable references, built-in versioning, and native
+bidirectional linking, which were all proposed in the hypertext community [1, 2]. [...] including
+uniform interfaces, independently deployable components, and intermediaries that can be inserted
+anywhere [4]. [...] These needs should be satisfied architecturally, but in a way that is backwards-
+compatible with today’s Web.
+
+## Part I §1, paragraph 2 (platforms)
+Why: Reddit example and the closing clause dropped in the move to §2.1; the rest of the paragraph is now §2.1 and §2.4. Reference [20] is no longer cited.
+
+Finally, Reddit, a Very Large Online Platform (VLOP) under the DSA, announced in October 2026 that
+it is moving to a logged-in experience to protect its data from scraping [20] after AI answers cut
+its referrals by more than a million per week. This shows that, today, the properties that high-
+stakes communities require are available, but they are promised inside closed platforms and under
+these platforms’ control: walled gardens instead of an open Web.
+
+## Part I §1, paragraph 3 (society pays)
+Why: Split across §2.2 to §2.5; these connective pieces did not survive.
+
+requiring workarounds; [...] necessitating archival infrastructure such as Zenodo [23]. [...] What
+all these cases have in common is that coordination cost that the Web avoided was deferred, not
+eliminated; society now pays for this architectural misalignment, one incident at a time.
+
+## Part I, The Idea
+Why: Second community example removed; Island S now carries the supply-chain case.
+
+Another is an industry whose products need to display carbon emissions information in their DPPs,
+which requires the architectural preservation of confidentiality of individual business data while
+aggregates are published and verified.
+
+## Part I, NFP list
+Why: Trailing clauses dropped when the list was compressed into §3.
+
+as recently demonstrated in the multi-agent systems field [45, 46]. [...] This forgoes the Web’s
+extensibility and evolvability in exchange for performance, while it follows the same ISLANDS
+principle of an explicitly selected NFP bundle.
+
+## Part I, Island L description
+Why: Scoping sentence removed; scope is now stated through the architectural decision record in O1.
+
+It does not, however, establish that a cited source is correct, and it records no reuse that happens
+outside the island.
+
+## Part I, Possible and Required Today
+Why: Paragraph dissolved (C26, C34). The regulatory demand and the N x M argument survive as 'Timeliness' in §3; the technology list survives in 'What exists, and what ISLANDS contributes'; the rest is here.
+
+Building these properties into the architecture did not pay off in 1989, but it does today. First,
+the coordination required by many of the important NFPs has become far less costly. Content
+addressing [50], verifiable credentials, a W3C Recommendation since 2025 [43], practical secure
+multi-party computation [51], and decentralized version control (through Git), are standardized or
+deployed at scale, and every EU Member State must offer an EDIW since 24 December 2026 [42]. [...]
+Third, platform-level solutions are failing visibly today. A platform can, as shown above, withdraw
+or silently change information it offers, and machines, which now produce most Web traffic [54],
+cannot check the platform's promises; machine “negotiation” relies on crude mechanisms such as
+robots.txt [55] or recent patches such as the IETF's vocabulary for AI usage preferences [56]. [...]
+Finally, the protocols that may cater to such guarantees are being defined now, e.g., in W3C groups
+and in agent protocols such as MCP [57] and x402 [58].
+
+## Part I §2, paragraphs 1 and 2 (hypertext and remedies)
+Why: Sentences dropped when §2 was restructured by Web problem (C27). References [72] and [73] are no longer cited.
+
+This did not touch the architectural principles of the Web, since changing them might fragment the
+"one web" [66]. [...] Dedicated services assemble specific NFPs, e.g., persistence via Perma.cc or
+Zenodo, provenance via C2PA [30], and identity and notarization via DOIs [72] or blockchains [73].
+[...] Solid [40] brings data sovereignty as well as privacy and access control, since users keep
+their data in personal stores of their choice and control access. [...] All this is evidence of the
+demand for guarantees that go beyond those of the Web architecture, but these are not provided
+architecturally. As a community, we are thus aware of these issues and have built remedies. However,
+each is a stand-alone solution that provides one fixed profile; their packaging in NFP bundles, as
+proposed in ISLANDS, is novel. The reasons why there is no architected approach yet include that the
+technologies were not available and that the pressure mounted slowly: AI agents and current EU
+regulations mark a turning point. Further, an architected approach is hard since it requires
+consolidating fields that have so far advanced separately, including hypertext, distributed systems,
+cryptography, human-computer interaction, multi-agent systems, and law.
+
+## Part I §2, paragraph 3 (methods available today)
+Why: Dissolved into §2.3, §2.5, §2.6, and §2.7.
+
+The methods that make such a shift possible today (Section 1) were not available in the early days
+of the Web: Content-addressed and versioned storage (Git; IPFS [50]; Software Heritage identifiers
+[78]) and provenance attestation [30, 79] now supply, at Web scale, possibilities that Xanadu [2]
+and other architectural designs lacked. [...] ISLANDS takes from Xanadu its traceability of reuse,
+not control over reading: a quoted passage stays linked to its source, but nothing restricts copying
+or enforces terms on readers' devices; however, readers and devices will know when they consume
+content outside of a desired island. [...] Verifiable credentials allow making statements about who
+stands behind published data on the Web (cf. [43, 83, 42]), but they are presented to one verifier
+within one session rather than being bound to the references that a claim concerns. Finally,
+hypermedia multi-agent systems research argues for run-time affordance discovery [45, 84]. Current
+LLM-agent practice, in contrast, uses statically linked tool lists [57], and no existing design
+connects capability discovery to a verifiable reference layer.
+
+## Part I §2, Research Gap
+Why: Sentence dropped.
+
+Closing the gap requires an understanding of each of these domains, spanning distributed computing,
+decentralization, and the societal requirements behind them.
+
+## Part I §3, Objectives, intro
+Why: Sentence dropped.
+
+This closes the gap stated above, so that society no longer pays piecemeal for guarantees that the
+architecture lacks.
+
+## Part I §4, Research strategy and team, paragraph 1
+Why: Replaced by the 'Work plan' paragraph at the end of the new §4 (C32).
+
+Our project’s work plan follows the objectives above: After establishing the islands that society
+requires, we define link classes and start the theory of chosen guarantees. In parallel, we derive
+the border checks into and out of islands, considering the requirements of both human and machine
+users. From the beginning, we involve the islands’ target communities and deploy the created island
+technologies with them for validation. We do not start this project from an empty design, but from
+communities that we are already working with and from technical building blocks that are proven
+individually, including in systems that our team has built. ISLANDS adds on top of this that
+communities can select NFP bundles as an architectural addition to the Web. All project software and
+publications will be open, and created specifications are shared with the W3C groups that maintain
+the individual technologies and protocols that ISLANDS builds on.
+
+## Part I §4, Team paragraph
+Why: Removed from Part I; belongs in Part II (C33).
+
+Team. Answering ISLANDS’ research question needs a team that covers Web architecture, human-computer
+interaction, multi-agent systems, and law, with additional expertise from cybersecurity and
+economics for individual aspects of the project. The PI integrates the four main research lines in
+his research and team, and has demonstrated expertise in the two secondary lines. Each of his
+research lines has so far addressed one part of the problem, and his teaching covers the Web’s
+architectural trade-offs, from REST and hypermedia to Solid and AI agents; with ISLANDS, these lines
+are consolidated into the theory of chosen guarantees and the architectural principles for islands’
+link classes and border checks. The PI stepped down as Dean in 2026 to pursue this consolidation at
+50% commitment; this consolidation is required because an island's guarantees are at once
+architectural, experienced by people and agents, and legally consequential. The PI has experience
+running large-scale research as well as innovation projects, his recognition in the community is
+demonstrated for instance through his role as the General Co-Chair of the 2027 Solid Symposium and
+the 2028 ACM CS&Law Symposium, and two members of the PI’s current research group would join the
+project while finalizing their PhD studies; they bring in their expertise and built systems, which
+reduces recruitment risks at project start. An external advisory board of experts in Web
+architecture, cryptography, law, and the islands' domains reviews the project's progress annually
+and serves as its ethics board.
+
+## Part I §5, Ambition, risk, gain
+Why: Risk framing dropped (C34); the agents sentence survives as a citation in the novelty paragraph; the Dead Internet paragraph was compressed.
+
+These are risky hypotheses. [...] ISLANDS furthermore considers autonomous agents acting on the
+Web’s hypermedia fabric from the beginning, building on our work on hypermedia multi-agent systems
+[45, 84, 46]. [...] We do not endorse the theory fully, but its premise is moving closer: [...]
+Where this might lead is sketched, in exaggerated form, by the Dead Internet Theory, which holds
+that most online content and activity is already produced by bots [85].
+
+==============================================================================
+PART B. Compressions (the shorter wording is in the new documents)
+==============================================================================
+
+## 2.1, compression (citation [8] kept on the preceding clause)
+
+into which platforms draw the Web's content, users, and interactions [6] and from which they extend
+into the rest of the Web through APIs and plug-ins on their own terms [7]. Users rebuild continuity
+through archives and off-platform link hubs [8].
+
+## 2.2, compression
+
+Since the mid-1990s, when the Internet Archive began to archive the Web [62], remedial
+infrastructure has compensated: Web archives and Memento [63], Perma.cc for legal citations [64],
+robust hyperlinks [65], and repositories such as Zenodo [23], because link rot undermines
+reproducibility [22].
+
+## 2.4, compression
+
+Generative AI assistants, running on the same information system architecture that was created for
+human researchers in the 1990s, amplify the pattern:
+
+## 2.4, compression
+
+tied transclusion to micropayments, so that each delivered fragment would earn its owner a royalty,
+which Nelson later recast as transcopyright [74]; micropayment schemes for the Web [75] did not take
+hold, but they now return for machine readers, since the HTTP status code 402 "Payment Required",
+reserved for decades [76], is being used to charge AI crawlers per fetch [77] and agents per request
+[58].
+
+## 2.5, compression (zero-knowledge proofs are introduced in Section 3)
+
+make it practical; zero-knowledge proofs [37] let a party prove that a result was computed
+correctly.
+
+## 2.6, duplicate of the Timeliness paragraph
+
+uses statically linked tool lists [57], and the protocols through which agents will access and pay
+for Web content are being defined now [57, 58].
+
+## 2.7, compression
+
+For practical reasons, it must be done in a backwards-compatible way that reuses the Web's
+architecture as deployed today and that enhances its NFPs only in bounded subsystems.
+
+## 3, The idea: second community example (now covered by Island S)
+
+ Another is an industry whose products must display carbon emissions in their DPPs, which requires
+confidentiality of individual business data while aggregates are published and verified.
+
+## 3, NFP list, compression
+
+e.g., that a filing was signed by a member of the bar or that an emissions figure was checked by an
+accredited verifier [43].
+
+## 3, Island L scoping sentence (scoping is now stated through the decision record in O1)
+
+ It would not, however, establish that a cited source is correct, and it would record no reuse that
+happens outside the island.
+
+## 3, Timeliness, compression
+
+At the same time, the protocols through which machines will read the Web are being defined now, in
+W3C groups and in agent protocols such as MCP [57] and x402 [58], and what they fix in the coming
+years will be hard to change later.
+
+## O2, compression
+
+extended from confidentiality and integrity to persistence and attribution components, so that
+ordering, join, and the proof techniques of label lattices carry over.
+
+## O3, compression
+
+A conformance test suite with adversarial inputs (replayed, revoked, or forged credentials; tampered
+snapshots; expired terms) checks every table entry against the implementation.
+
+## O4, duplicate of the Work plan paragraph
+
+ Specifications go to the W3C and IETF groups that maintain the technologies ISLANDS builds on.
+
+## O5, compression
+
+which my team convenes in one panel per island from M12 so that the communities shape the islands
+before the technologies are fixed.
+
+## O5, compression (the three questions are stated in O1)
+
+and assesses each island's artifacts against the O1 business, legal, and economic analyses: which
+business models can sustain the island, whether its guarantees meet the law of its domain, and how
+it shifts costs and incentives.
+
+## Work plan, compression
+
+I do not start from an empty design, but from communities that my group already works with and from
+building blocks that are proven individually, including in systems that my group has built; ISLANDS
+adds on top of this that communities can select NFP bundles as an architectural addition to the Web.
+
+## 5, closing paragraph, compression
+
+The alternative is to continue as today, with piecemeal fixes whose costs society absorbs one
+incident at a time. Where this might lead is sketched, in exaggerated form, by the Dead Internet
+Theory, which holds that most online content and activity is already produced by bots [85]. I do not
+endorse the theory, but its premise is moving closer: automated traffic surpassed human traffic on
+the Web in 2024 [54], and language models degrade when trained on content that models generated
+[86]. A Web that cannot state
+
+## O4, agent layer, compression
+
+each carrying the link class of the resource it exposes, so that an agent can distinguish a verified
+citation from an ordinary link before acting, and that binds
+
+## 5, gain, compression
+
+with large implications for parliaments, lawmakers, and courts, for scientific discourse and public
+discourse on social media, and for regulated confidential industrial data;
+
+==============================================================================
+References no longer cited after the restructuring
+==============================================================================
+
+[20] Reddit, Inc. Q3 2026 earnings call, 29 October 2026 (transcript: The Motley Fool, 30 October 2026); reported as "As search traffic dries up, Reddit announces it's shifting to a logged-in experience", TechCrunch, 29 October 2026.
+[72] ISO 26324:2022. Information and documentation: Digital object identifier system.
+[73] S. Haber, W. S. Stornetta. How to time-stamp a digital document. Journal of Cryptology 3(2):99–111, 1991. doi:10.1007/BF00196791
+==============================================================================
+PART C. Second pass (narrative flow), 26 November 2026
+==============================================================================
+
+## §2.1, hypertext agenda
+Why: "computed structure" is unexplained jargon; the clause now reads "and versioning was on its agenda".
+
+and its agenda included versioning and computed structure (e.g., [1]).
+
+## §2.7, enabling primitives
+Why: the sentence belonged to the state of the art, not to the gap. Content-addressed storage moved to §2.2, provenance attestation and nanopublications to §2.3; this clause was dropped.
+
+[...] now supply, at Web scale, possibilities that Xanadu [2] lacked, but they are storage and signing primitives without span semantics, a link layer, or a governance model; [...]
+
+## §2.3, EU law
+Why: the clause overstated what the cited DSA articles require; reverted to the neutral "to EU law [31, 12]".
+
+which now requires that AI-generated content be marked and that platforms state who stands behind an account
+==============================================================================
+PART D. Response to the PI's comments of 26 November 2026 (simplified version)
+==============================================================================
+
+## §4, O1
+Why: the islands are known, not found during the project (comment C5); the search for further islands was dropped.
+
+I will establish which islands, i.e., which NFP bundles, society requires. The five islands of Figure 1 are drafted; O1 turns each draft into an island profile [...] and it searches for islands that the drafts do not cover, e.g., one for collaborating heterogeneous artificial agents.
+
+## §4, work plan
+Why: replaced by the tandem schedule of mechanisms and border translation (comment C8).
+
+O1 delivers its first account of the required islands at M12 and revises it annually; O2 and O3 start at M6 and proceed in parallel; O4 starts at M12; and O5 involves each island's community from M12 onward.
+
+## Length trims after the PI's additions (Part I was 4 lines over 7 pages)
+
+so that its proof techniques carry over. [...] and coordinates their requirements [...] and language models degrade when trained on content that models generated [86]. [...] with implications for parliaments and courts, for scientific and public discourse, and for regulated industrial data; [...] an answer that neither hypertext research nor platform practice has produced. [...] (fixed machine formats agreed at design time)
+
+==============================================================================
+PART E. Length cuts after the PI's comments of 26 November 2026, 12:54 (simplified version)
+==============================================================================
+Why: the PI's new §5 and abstract text, the sounding board, the island mapping, and the taller Figure 1 put Part I 21 lines over 7 pages. Only earlier Claude text was cut.
+
+The situation is similar for remuneration for reuse: Xanadu, Ted Nelson's design for a global
+hypertext system, tied transclusion to micropayments, which Nelson later recast as transcopyright, a
+standing permission to reuse by transclusion [55]; micropayment schemes for the Web [56] did not
+take hold, but they now return for machine readers, as AI crawlers are charged per fetch [57] and
+agents per request [58] through the HTTP status code 402 "Payment Required" [59].
+
+, and W3C specifications identify passages within pages (Web Annotation selectors [30], text
+fragments [31]) and let a page learn that another page linked to it, if both opt in (Webmention
+[32], Linked Data Notifications [33], ActivityPub [34])
+
+Berners-Lee warned already in 2010 that social networks were walling off information their users
+posted [13], and the IETF's RFC 9518 describes how functions built on open protocols still
+centralize through network effects and switching costs [14].
+
+Coordination cost is measured in standing obligations on members (registration, replication,
+identity binding, availability) and measured in the O2 benchmarks; economic cost enters as the
+margin by which complying with usage terms is less costly than defecting, estimated from the O1
+stakeholder data.
+
+ A test suite, including forged and expired credentials, checks every table entry against the
+implementation.
+
+I start from communities that my group already works with and from building blocks that are proven
+individually, including in systems that my group has built.
+
+References no longer cited after these cuts (numbering of the PI's 26 Nov 12:54 version): [13] Berners-Lee, Long live the Web (2010); [30] Web Annotation Data Model; [31] URL Fragment Text Directives; [32] Webmention; [33] Linked Data Notifications; [55] Nelson, Transcopyright (1997); [56] Rivest and Shamir, PayWord and MicroMint; [57] Cloudflare, pay per crawl; [58] Coinbase, x402; [59] RFC 9110, HTTP Semantics.
+
+==============================================================================
+PART F. Passages the PI left marked for removal (26 November 2026, 16:01), removed from the simplified version
+==============================================================================
+Repairs made after removal: DSA now defined in §2.2; the W3C TAG questionnaire spelled out in O1; Xanadu glossed in §5; 'and the decision record' dropped from the O1 deliverables; list punctuation in O2; one bridge sentence after Island L names the other four islands for Figure 1.
+
+## [snippets only]
+The guarantees that high-stakes communities require, i.e., communities for which a broken or forged
+reference has legal, financial, or political consequences, are thus available today, but they are
+promised inside closed platforms and under these platforms’ control. Society then depends on the
+platforms' terms: ranking that optimizes for engagement amplifies some political content over other
+content [13], one of several systemic risks that the EU's Digital Services Act (DSA) attempts to
+address, with limited success [14, 15, 16].
+
+## [covered in B2 (T4.1, Table 2)]
+Content-addressed storage, in which content is named by a fingerprint of itself (Git; IPFS [24];
+Software Heritage identifiers [25]), now keeps immutable versions at Web scale, but as a storage
+primitive without a link layer.
+
+## [snippets only]
+, and in October 2026 the Paris Court of Appeal found that Meta had supplied only fragmentary,
+opaque, and unverifiable data on its use of press content and upheld an order that Meta negotiate
+payments with French media in good faith under the EU's press publishers' right, which entitles
+publishers to remuneration when platforms reuse their content [40]
+
+## [snippets only]
+Generative AI assistants amplify this: chatbots and browsers that act on the user's behalf return
+answers in place of links and so control access to the Web's content [41], while, according to the
+W3C's Technical Architecture Group (TAG), a user agent, i.e., the browser or assistant that acts on
+the Web for a person, should provide its user with "meaningful visibility into the sources it relied
+on" [42]. An answer without checkable source does not provide this, a concern that the proposed EU
+Digital Fairness Act (DFA) of November 2026 shares [43].
+
+## [snippets only]
+, much as a program's parts are wired together once when it is built [64]
+
+## [snippets only]
+I argue that the Web should include architectural provisions to guide increasingly autonomous
+agents, and that it should architecturally support when a participant chooses to forgo evolvability
+while permitting such applications to remain connected to the Web.
+
+## [snippets only]
+Closing the gap requires consolidating fields that have so far advanced separately, including
+hypertext, distributed systems, human-computer interaction, multi-agent systems, cryptography, and
+law.
+
+## [snippets only]
+, similar to how Xanadu specified them in the 1980s [4]
+
+## [snippets only]
+Each modifies the Web’s basic contract to support the required NFPs.
+
+## [snippets only]
+Island S would let suppliers keep their data in their own stores (through data sovereignty) and
+report confidential figures that can be checked without decryption (through confidential links), and
+let procurement agents query these figures (through capability discovery); Island M would let
+readers see who stands behind an account and how a post was edited or deleted (through persistence,
+attribution, and credentials), and let researchers obtain exposure statistics (through confidential
+links) while users keep data sovereignty, and model providers learn on which terms they may use the
+posts (through purpose binding); Island N would keep signed research claims, identified by a
+fingerprint of their content, as published in a nanopublication network [36, 66], citable and
+attributed (through span addressing, persistence, and attribution). Island F, finally, would let
+fixed installations interact over binary interfaces with short response times while giving up the
+Web’s evolvability (through static binding).
+
+## [snippets only]
+Outside any island, references are classic Web links without further guarantees (thin links). Within
+islands, members raise the contract by adding NFPs (filled boxes), so that links inside the island
+carry stronger guarantees (thick links).
+
+## [moved to B2 (WP2, new "Expected results" paragraph, yellow)]
+I expect to find that the guarantees that high-stakes communities require fall into a small number
+of bundles, that each bundle's coordination cost behaves predictably with an island's size and
+threat model, and that, at island scale, this cost is lower than what society pays today for
+platform-level fixes.
+
+## [not in B2 as such; B2 WP1 keeps the N x M cost argument]
+Timeliness. Demand for these guarantees is mounting: the DSA requires attribution and research
+access [14], the Data Act requires data portability [67], the AI Act requires respect for machine-
+readable reservations against text and data mining [45], the battery passport and CBAM require
+verifiable supply-chain data [48, 51], and the proposed DFA would let courts order platforms to
+disclose how their interfaces were designed while protecting trade secrets [43]. Today, platforms
+implement each of these obligations separately, and regulators check them separately. An
+architecture that specifies each obligation once, as an NFP bundle, and lets each platform implement
+it once would hence drastically reduce the societal cost of the covered guarantees.
+
+## [snippets only]
+I will answer this question through five objectives that map onto the project's work packages.
+
+## [covered in B2 (WP1, Architectural decision record)]
+O1 also records what ISLANDS will not do, in an architectural decision record: islands that need
+Web-wide coordination, that have no downgrade path to the open Web, or that would enforce usage on
+devices their members do not control.
+
+## [covered in B2 (T4.2)]
+, with security proofs against increasingly capable attackers, resolution that succeeds as long as
+enough members are online, and performance measured on Island S's actual supply-chain structure
+
+## [covered in B2 (T4.3 evaluation design, evolvability measure)]
+(instructions hidden in Web content that hijack an agent), and evolvability after a scripted change
+to an island's capabilities
+
+## [covered in B2 (WP4 intro)]
+At each annual integration milestone, my team will report the share of island-specific code, which
+tests whether the common mechanisms, rather than five bespoke systems, carry the bundles.
+
+## [covered in B2 (WP3, Formal conditions)]
+; formal verification of the table against the condition that no outsider influences what an island
+releases and that an island never endorses content it cannot read
+
+## [covered in B2 (WP3 Deliverables)]
+Deliverables: the translation table (M18, revised M36), the admission protocol, and the signifier
+set with its user study.
+
+## [covered in B2 (WP2 Falsification protocol and Deliverables)]
+Once a year, every architectural decision taken in O2 and O3 is checked against the model, and each
+decision the model could not derive is published as a model gap, a model error, or an implementation
+artifact, so that the theory is falsifiable on a fixed schedule. Deliverables: the model and proofs,
+the link-class taxonomy as a citable specification, and decision procedures that an island designer
+can apply.
+
+## [covered in B2 (WP5, Island N)]
+Island N is instantiated over the existing nanopublication network without migrating its content
+[36], measuring the share of claims that gain anchors to the exact passages they rest on.
+
+## [covered in B2 (WP5, Overlapping bundles; Incentive re-assessment)]
+The five islands are chosen so that each mechanism runs in at least two of them, so that a result
+that holds in only one island is reported as such. In the last project year, my team repeats the O1
+interviews and measures whether the deployed islands changed each actor's incentive to centralize,
+and assesses each island's artifacts against the O1 business, legal, and economic analyses.
+
+## [moved to B2 (Section 1, Integration paragraph, yellow)]
+All project software and publications will be open, and created specifications are shared with the
+W3C groups that maintain the technologies and protocols that ISLANDS builds on.
+
+## [snippets only]
+Its mechanisms make confidential computation, credentials, and agent capabilities properties of a
+reference, so that they travel with the content they concern.
+
+## [snippets only]
+To distributed systems, it offers a reference layer in which every link states its guarantee class
+and the coordination that class is proven to need.
+
+## [snippets only]
+The Dead Internet Theory sketches, in exaggerated form, where this leads: most online content and
+activity produced by bots [72]. Its premise is moving closer: automated traffic surpassed human
+traffic on the Web in 2024 [58].
+
+References no longer cited after this removal (numbering of the PI's 16:01 version): [13] Huszár et al. 2022; [15] Goanta et al. 2026; [16] Bekavac et al. 2026 (sock-puppet auditing); [25] Software Heritage SWHID; [40] Paris Court of Appeal / Meta; [41] Zard 2025; [42] W3C TAG, User Agents; [43] DFA proposal; [66] Nanopublication Association; [67] Data Act; [72] Walter 2025 (Dead Internet Theory).
+
+==============================================================================
+PART G. PI request of 26 November 2026, 21:31: work plan to B2, §1 compressed, §2 clauses to B2, island names
+==============================================================================
+Island names: L = Copyright Island, S = Supply Chain Island, M = Civic Media Island, N = Science Island, F = Industry Island (B1 simplified version and Figure 1; B2 still uses the letters). Figure 1: title line removed.
+
+## §1, paragraph 1 before compression (REST constraints and hypertext glosses now in §2.1)
+The World Wide Web's original design favored simplicity, decentralization, and low coordination
+overhead. This choice was deliberate: Berners-Lee's 1989 proposal required that the system "allow
+existing systems to be linked together without requiring any central control or coordination" [1],
+and Fielding and Taylor later clarified the resulting constraints in the Representational State
+Transfer (REST) architectural style [2]: every resource is accessed in the same way, every site can
+change without telling anyone, and intermediaries such as caches can be inserted anywhere. These
+constraints enabled the Web’s scaling up to billions of users and devices. They however also
+determine what the Web does not, and cannot, do, architecturally: a link is a one-way pointer to a
+location whose content may change or vanish, a document carries no proof of who wrote it, a copy
+keeps no connection to its source, and a computation derived from confidential data cannot be
+published in a form that others can check against that data. Stable references (i.e., links that
+keep leading to the same content), versioning (i.e., keeping every earlier state of a document
+retrievable), and bidirectional links (i.e., links visible from both ends, so that a document knows
+who cites it) had all been proposed in the hypertext community before the Web [3, 4]. The Web gave
+them up because each requires coordination between parties: someone must keep the content, record
+the versions, or notify the cited document, and the Web's design obliges nobody to do so. This was
+judged as prohibitory overhead at the time.
+
+## §2.1 opening before the merge
+2.1 A 2027 perspective on the Web’s central trade-off. Hypertext research before the Web assumed
+rich, span-anchored links, i.e., links that point at a passage rather than at a whole document
+(e.g., [4, 5]), and versioning was on its agenda (e.g., [3]). A link would persist, it would point
+at a specific range of bytes rather than at a whole page, and modifying a target would create a new
+version instead of overwriting it. Open-hypermedia systems implemented bidirectional links and
+referential integrity, i.e., the guarantee that no link points at something that no longer exists,
+within single organizations [6, 7]; link rot, the decay of links that no longer lead to the content
+they once did, had thus been addressed even before the Web made it endemic. The Web dropped these
+guarantees to scale [1, 2], which was a sensible and pragmatic choice at the time, and the W3C, the
+Web's standards body, still cautions against changes to the Web's principles that might fragment the
+"one web" [8].
+
+## §2.2, covered in B2 (WP1, cost of the status quo: Open Terms Archive and the TikTok correction)
+; discovery hinged on the non-profit Open Terms Archive archiving TikTok’s transparency reports
+every 12 hours.
+
+## §2.5, covered in B2 (T4.2: MP-SPDZ and the SPDZ family)
+, and protocol families and software such as SPDZ [53] and MP-SPDZ [54] make it practical for real
+workloads
+
+## §2.5, covered in B2 (Section 3, SMPC over pods)
+, and participants can keep their inputs in personal data stores and control their release through
+Solid [56], a decentralized data architecture
+
+## Work plan, moved to B2 (Section 1, 'Work plan and sounding board')
+Work plan. O1 works with the islands' communities from the start, delivers its first account at M12,
+and revises it annually. O2 and O3 advance in tandem from M6: each mechanism is built together with
+its border translation, deployed in small deployments with the affected community, and revised on
+its feedback. O4 starts at M12, once the first mechanisms exist, and is revised whenever O2 and O3
+report back; O5 involves each island's community from M12 onward. Each project year closes with an
+integration milestone at which the O2 and O3 prototypes are built into one running island stack,
+deployed at one or more O5 sites, and reconciled with the O4 model. A sounding board with one member
+from each island's community reviews the islands' requirements and deployments at every milestone:
+Empa for Island S, the Nanopublication Association for Island N, a legal publisher or court for
+Island L [TODO: name], Siemens for Island F, and the operator of a public social media service for
+Island M [TODO: name, e.g., Mastodon or the contact from the Konrad Adenauer Stiftung event].
+
+References no longer cited after this pass (numbering of the PI's 21:31 version): [53] Damgård et al., SPDZ (CRYPTO 2012); [56] Grau et al., Solid and SMPC (Solid Symposium 2026). Both remain cited in B2.
+
+==============================================================================
+PART H. §2 compressed to reach 5 pages (26 November 2026, after the PI's 21:43 version)
+==============================================================================
+Original wording of each passage that was cut or compressed. Items marked 'covered in B2' are in B2 already; everything else lives only here.
+Layout: Figure 1 now follows O1, which saved about 12 lines of white space; build.js starts the references with page-break-before instead of a page-break paragraph.
+
+## §2.1, versioning gloss shortened
+versioning (i.e., keeping every earlier state of a document retrievable, so that modifying a target
+creates a new version instead of overwriting it),
+
+## §2.1, platforms sentence compressed
+However, each architectural disregard of a guarantee means that some entity must take it (and carry
+its cost) in specific applications that require this guarantee: keeping a copy; vouching for an
+author; recording a reuse; managing trust in a joint computation; etc. Over the past two decades,
+these guarantees moved into platforms: accounts, persistent storage, search, reputation, and payment
+do not exist between independent Web sites, but are provided within platforms’ “walled gardens” [9],
+into which platforms draw the Web's content, users, and interactions [10, 11] and from which they
+extend into the rest of the Web through programming interfaces and plug-ins – on their own terms
+[12].
+
+## §2.2, redirect gloss compressed
+and the UK government built a redirect service, which forwards requests for the old addresses to
+archived copies, to recover them [17];
+
+## §2.2, robust hyperlinks (covered in B2, Table 2)
+Remedial infrastructure has compensated since the mid-1990s: the Internet Archive [19] and its
+protocol Memento, which asks for a page as of a date [20], Perma.cc, which archives legal citations
+on request [21], robust hyperlinks, which carry a fingerprint of their target [22], and repositories
+such as Zenodo [23].
+
+## §2.3, provenance standards citation
+from cameras that sign each photo at capture [30] and provenance standards [31] to EU law [32, 14].
+
+## §2.3, nanopublications (covered in B2, WP1 and WP5 Island N) and closing clause
+let an issuer, e.g., a bar association, sign a statement about a person or organization that anyone
+can check [33]; anonymous credentials prove eligibility without revealing identity [34]; every EU
+Member State must offer a European Digital Identity Wallet (EDIW), which presents such credentials,
+since 24 December 2026 [35]; and nanopublications, small signed research statements [36], show that
+a research community can run a federated network of such statements that nobody can alter
+afterwards. Credentials are, however, shown to one checking party at one moment rather than bound to
+the references that a claim concerns, nanopublications cannot point at a passage, and whether
+attribution and anonymity can coexist in one system remains open: settling these requires an
+architectural investigation.
+
+## §2.4, reservation sentence compressed
+however, these reservations are stated on each site, through robots.txt files that tell crawlers
+what they may fetch [46] or the IETF's new vocabulary for AI usage preferences [47]. The
+reservations are not attached to the content.
+
+## §2.6, signifiers (covered in B2, WP3 'Signifiers for people' and T4.3)
+; my group introduced signifiers as the abstraction through which agents and people perceive such
+affordances, the actions a resource currently offers [62].
+
+## §2.6, installations sentence compressed
+At the other end of the spectrum, fixed industrial installations bind their interfaces at design
+time in binary encodings; they do this to gain stability and performance, and accept that the
+resulting applications are not evolvable, i.e., that either side of an application may not anymore
+change without breaking the other.
+
+## §2.7, opening compressed
+The remedies to architectural choices in the Web discussed above each are stand-alone solutions to
+provide a specific guarantee: an archive persists; a credential attests; an SMPC deployment keeps
+confidential; etc. I argue that these, and the further discussed non-functional guarantees, need to
+be enabled to coexist architecturally.
+
+## §2.7, closing compressed
+This is a major gap, and I propose to address it at the architectural level which will include a
+theory that predicts which NFP bundles fit a given deployment context and community. It must be done
+in a backwards-compatible way that enhances the Web's NFPs only in bounded subsystems.
+
+## §2.1, REST sentence compressed
+Fielding and Taylor clarified the constraints behind the Web's design in the Representational State
+Transfer (REST) architectural style [2]: every resource is accessed in the same way, every site can
+change without telling anyone, and intermediaries such as caches can be inserted anywhere.
+
+## §2.1, one-web clause compressed
+this was a sensible and pragmatic choice, and the W3C, the Web's standards body, still cautions
+against changes to the Web's principles that might fragment the "one web" [8].
+
+## §2.2, ECLI/ELI gloss
+For judgments and legislation, the EU created the persistent identifiers ECLI and ELI, i.e.,
+permanent names that a registry maps to the document's current address [26, 27].
+
+## §2.5, DPP extension compressed
+DPPs are extended to nearly all products on the single market in the coming years [49, 50] and have
+to stay available even if their issuers disappear [49];
+
+## §2.5, Solid sentence (Solid is explained in §3 where data sovereignty uses it)
+ Solid [57] is a decentralized data architecture in which users keep their data in stores at
+locations and with providers of their choice.
+
+## §2.2, opening sentence (repeats §1)
+Web references point to locations whose content may change or vanish. More than half
+
+## §2.3, opening sentence (repeats §1)
+The Web does not bind content to its author. Two days before
+
+## §2.5, clause repeating the paragraph's opening sentence
+ its figures are computed from suppliers' confidential data and must be checkable on the Web by
+verifiers;
+
+## §2.1, link-rot clause
+ within single organizations [6, 7]; link rot, the decay of links that no longer lead to the content
+they once did, had thus been addressed even before the Web made it endemic.
+
+## §2.2, Zenodo
+, and repositories such as Zenodo [23].
+
+## §2.4, second half of the transclusion gloss
+i.e., displaying a passage by reference to its source, so that the passage stays connected to where
+it came from [37].
+
+## §2.4, sentence repeating §2.2
+Again, remedies are proposed next to the architecture.
+
+## §2.6, opening sentence
+Automated clients now produce most Web traffic [58].
+
+## §2.6, 'in binary encodings'
+bind their interfaces at design time in binary encodings, trading
+
+Small trims not listed above: §2.4 reservation clause wording; §2.6 'stability and'; §2.7 'This is a major gap.'; §3 bridge 'fixed industrial' -> 'industrial'; §4 question 'architectural guarantees' -> 'guarantees'.
+References no longer cited after this pass (numbering of the PI's 21:43 version): [22] Phelps and Wilensky, robust hyperlinks; [23] Zenodo; [31] C2PA specification; [36] Kuhn et al., nanopublications; [58] Imperva Bad Bot Report. Solid [57] and the signifier paper [62] remain cited in §3, O2, and O3.
+
+
+PART I. Resolution of the PI's comments of 27 November 2026, 09:26 (C0-C10) and offsetting trims
+
+Replaced or removed passages (numbering of the PI's 09:26 version). The verified, rewritten, or compressed text that replaced them is highlighted in yellow in the docx.
+
+## §2.4, court cases pulled forward into §2.1 (comment C2)
+Reuse by third parties therefore leaves no trail and must be reconstructed: whether a language model's memorization of song lyrics infringes copyright, which the Munich Regional Court affirmed in November 2025 [29] and which The New York Times v. OpenAI is currently litigating in the U.S. [30], depends on evidence of reuse that is not recorded on the Web.
+
+## §2.3, closing sentence before comment C4
+Whether attribution and anonymity can coexist in one system remains open.
+
+## §2.5, DPP passage before comment C5
+must carry a *digital product passport* (DPP), a record that can be reached through a link on the product and that states its carbon footprint and supply-chain due diligence [35]; DPPs will extend to nearly all products and must outlive their issuers [36, 37]; and the Carbon Border Adjustment Mechanism (CBAM) requires verified emissions data from upstream suppliers [38]. However, a core problem of this mechanism is that DPP information, which represents supply-chain aggregate data (e.g., total CO2eq) cannot be verified independently against individual parties’ numbers, since these numbers remain confidential.
+
+## §2.5, SMPC closing before comment C5
+could solve this problem, and has recently been shown to scale to joint supply-chain assessments across up to 50,000 participants without a trusted third party [40]; but this is not yet integrated into the Web, let alone integrated architecturally to make verification of confidential computations available to all entities – in supply chains and beyond – who might require it.
+
+## §2.6, placeholder property list (comment C7)
+– however while staying compatible with the Web to benefit from properties such as learnability… integratability… debuggability… openness….
+
+## §3, copied-quotation sentence before compression (comment C8)
+Islands cannot enforce terms on readers’ devices, but a quotation copied out of the island would *visibly lose its guarantees*: it can no longer be checked against its source, so readers, courts, and agents can tell it apart from an attributed quotation, and a model provider that used it could not claim that the reservation was not stated; today, nothing distinguishes an attributed quotation from an unattributed copy.
+
+## §3, NFP definition paragraph (comment C9; purpose binding now glossed at first use, the rest is defined in §2 and B2)
+*Purpose binding* will attach the terms of a disclosure (e.g., recipient, purpose, validity window) to the reference, so that a reference is looked up afresh when its terms expire. *Data sovereignty* will keep each member’s data in a store of its choice, as in Solid [46], so that joining an island does not mean handing data to a platform. *Attribution* will bind a reference to an accountable author, or to an eligible but unidentified one. *Verifiable credentials* will let a reference carry an issuer's attested claim about its source, e.g., that an emissions figure was checked by an accredited verifier [25].
+
+## §2.1, 'this was a sensible choice' (duplicate of the closing sentence of §1)
+The Web dropped these guarantees to scale [1, 2], since each requires coordination that was judged as prohibitive overhead at the time; this was a sensible choice, and the W3C, the Web's standards body, still cautions
+
+## §2.1, enumeration of platform-provided guarantees
+moved into *platforms*: accounts, persistent storage, search, reputation, and payment are provided within platforms’ “walled gardens” [10, 11, 12], on the platforms' own terms [13].
+
+## b.5, urgency clause after the Xanadu account
+, and at what cost, a problem that needs to be urgently considered given today’s requirements on the Web.
+
+## b.5, relevance clause after the HCI contribution
+, which is highly relevant to trust in online information systems such as online social media.
+
+The NFP definition paragraph of §3 (comment C9) is not duplicated into B2: purpose binding is covered in B2 T4.1 (ODRL and DPV terms in the reference), data sovereignty in T4.1 (Linked Web Storage from Solid), attribution and anonymous eligibility as the Attributed and Anonymous/Pseudonymous link classes of B2 Table 1, and verifiable credentials as the Credentialed Link class and the WP3 admission protocol.
+No references lost their last citation in this pass; one reference was added: Yankelovich et al., Intermedia, IEEE Computer 21(1), 1988 (now [6]), as the non-Nelson source for bidirectional links (comment C0).
+
+
+PART J. Application note moved out of B1 (27 November 2026)
+
+The 'Application note: Island L and Open Terms Archive' left B1 Section b (CV part) and now lives in B2 Section 2.5 (WP5, Island L), split into the paragraphs 'Worked example: Island L and Open Terms Archive' and 'A silent correction in practice', highlighted yellow there. One phrase was adapted because B2 does not define that link class:
+
+## original sentence with 'Live/Subscription Links'
+The Commission would no longer depend on a third party to learn of a change either: it could subscribe to the provider's terms through *Live/Subscription Links* and be notified as soon as the provider publishes a superseding version, which the provider has signed and cannot later deny.
+
+(B2 now says: it could follow the provider's terms in the island and be notified as soon as a superseding version appears, signed by the provider, who cannot later deny it.)
+
+Original B1 text for reference:
+
+### Application note: Island L and Open Terms Archive
+
+Open Terms Archive (opentermsarchive.org) records every version of the
+terms of service and privacy policies of digital services "to enable
+democratic oversight", and the European Commission's DSA enforcement
+team uses it. Contributors declare, per document, a URL and CSS
+selectors; robots fetch each document several times a day, store the
+source as a snapshot, filter it into a textual version, and commit
+dated versions to public Git repositories, which collections publish
+as datasets and through a federated API. Open Terms Archive also informs the European Commission about changes in the terms it tracks. Terms published in Island L
+would make most of this machinery unnecessary. A provider would
+publish each version of its terms as an immutable, signed record and
+each change as a superseding record, so that polling robots, change detection, and the dated commits that a third party makes on the provider's behalf would no longer be needed. The Commission would no longer depend on a third party to learn of a change either: it could subscribe to the provider's terms through *Live/Subscription Links* and be notified as soon as the provider publishes a superseding version, which the provider has signed and cannot later deny. Declarations with
+selectors and filters, and their maintenance whenever a provider
+redesigns its pages, would also become unnecessary, since the island
+holds the text itself and not a rendered page. Authenticity would
+rest on the provider's signature, which a regulator or court can
+check, instead of on trust in the archivist's crawl. Span addressing
+would add what the archive lacks today: a verifiable reference to the
+exact clause of the exact version that a user accepted, which a
+consumer, regulator, or court can cite. Open Terms Archive would remain
+necessary for providers that do not join the island, and those that
+benefit most from opaque terms are the least likely to join. Its collections, analyses, and federated search would remain valuable in any case, as would its memos that explain to the Commission what a change means, but they would work on verified records instead of crawled copies.
+
+**Example: a silent correction of a DSA transparency report.** An
+Open Terms Archive investigation by Matti Schneider shows the
+difference in practice. On 28 August 2026, six months after
+publication, TikTok repointed the download link of its DSA
+transparency report for July to December 2025 to a corrected archive,
+without a public announcement. For terrorist content notices
+(Category 10d), the number of notices received fell from 77,729 to
+43,119 and the median time to take action from 6.82 to 2.43, in a
+unit the report does not state; the earlier figures had been computed
+from reports of consumer-related offences. The parent category total
+was not recalculated, so the corrected file no longer adds up. Open
+Terms Archive noticed the change only because the report was linked
+from a page it tracked for another collection, and its analysts had to
+download both archives and compare them by hand. In Island L, the
+platform would publish the report as an immutable version and the
+correction as a superseding version under its signature. Each figure
+would be span-addressable, so a study that had cited the 77,729
+notices through a Verified Link would still resolve to exactly that
+value, and the island's backlink registry would show the study that a
+superseding version exists. This answers the question that the
+investigation leaves open under Implementing Regulation (EU)
+2024/2835, which requires versions of transparency reports to be
+marked and kept accessible: whether one can trace which conclusions
+rest on obsolete data. Island L would neither prevent a platform from
+publishing wrong or inconsistent figures, nor make a correction
+visible if the platform publishes outside the island.
+
+
+PART K. 27 November 2026, 19:22 version: remaining yellow moved out of Part I; O3 and O5 notes
+
+## O2 leftover bullet, moved out (confidential links covered in B2 T4.2, agent layer and its evaluation in B2 T4.3)
+- and with each others an analysis Second, *confidential links*, which generalize PEP-LCA [41] into a family of resolution protocols in which the target of a reference is split into shares held by different members and where resolution is a joint computation with a verifiable result, built on the MP-SPDZ framework [53]. Third, an agent layer that offers an agent only the actions that are valid in the current state, each carrying the link class of the resource it concerns, and that binds interfaces at design time as *static links* for the Industry Island; it is evaluated in controlled comparisons of fixed tool lists, the affordance layer, hybrids, and static links, on task success, latency, and safety violations including indirect prompt injection.
+
+## O4 realizability/necessity sentence, moved out (covered in B2 WP2, 'realizability' and 'necessity' definitions and proofs)
+For each class, we will prove *realizability* and *necessity*: a reference either resolves with the promised guarantee or fails visibly; and dropping any requirement leads to at least one island becoming infeasible.
+
+References no longer cited after this pass: MP-SPDZ (Keller, CCS 2020; its only citation sat in the moved O2 bullet; cited in B2 T4.2) and ActivityPub (Lemmer-Webber et al.; the PI's O5 rewrite dropped the Mastodon phrase; covered in B2 Island M). One reference added: S. J. DeRose, Expanding the notion of links, ACM Hypertext '89, for the link-class ladder's [REF] placeholder.
+The Intermedia reference entry is still highlighted but stays in B1: its citation [6] in §2.1 is not marked and would dangle without the entry.

@@ -12,12 +12,12 @@ from xml.sax.saxutils import escape
 
 WEB_NFPS = ['scalability', 'simplicity', 'extensibility', 'evolvability', 'visibility', 'low coordination']
 ISLANDS = [  # (name, two-line description, added NFPs, traded Web NFPs)
-    ('Island L', ('legal citation', 'and copyright'), ['persistence', 'span addressing', 'backlinks', 'attribution', 'credentials'], []),
-    ('Island S', ('supply-chain', 'carbon accounting'), ['persistence', 'attribution', 'credentials', 'confidential refs',
-                                                        'purpose binding', 'capability discovery'], []),
-    ('Island M', ('public-interest', 'social media'), ['persistence', 'attribution', 'credentials', 'confidential refs'], []),
-    ('Island N', ('signed research claims', '(nanopublications)'), ['persistence', 'span addressing', 'attribution'], []),
-    ('Island F', ('fixed industrial', 'installations'), ['static binding'], ['evolvability']),
+    ('Copyright Island', ('legal citation', 'and reuse'), ['persistence', 'span addressing', 'backlinks', 'attribution', 'credentials', 'purpose binding', 'capability discovery'], []),
+    ('Supply Chain Island', ('confidential', 'supply-chain data'), ['persistence', 'attribution', 'credentials', 'confidential links',
+                                                        'data sovereignty', 'capability discovery'], []),
+    ('Civic Media Island', ('public-interest', 'social media'), ['persistence', 'attribution', 'credentials', 'confidential links', 'data sovereignty', 'purpose binding'], []),
+    ('Science Island', ('signed research claims', '(nanopublications)'), ['persistence', 'span addressing', 'attribution'], []),
+    ('Industry Island', ('fixed industrial', 'installations'), ['static binding', 'persistence', 'credentials'], []),
 ]
 FONT = 'Arial, Arimo, Helvetica, sans-serif'
 INK, SEL, WEB, WEBCHIP, SAND, SHORE = '#2B2B2B', '#1F5F7A', '#EEF4F9', '#5B7F99', '#F4ECDC', '#9C8556'
@@ -25,27 +25,28 @@ NODE_OUT, NODE_IN, LINK_OUT, RED = '#9AA9B5', '#1F5F7A', '#AEB9C2', '#B5533C'
 W = 1130
 IW, GAP = 186, 34
 ix0 = (W - (5 * IW + 4 * GAP)) / 2
-TOP, IH = 112, 300
-H = TOP + IH + 230
+TOP, IH = 64, 302
+MESH0, ROWGAP = 24, 26   # first mesh row below the islands, row spacing
+LEGEND_Y = TOP + IH + MESH0 + 3 * ROWGAP + 34
+H = LEGEND_Y + 26
 
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">',
      f'<rect x="10" y="10" width="{W - 20}" height="{H - 20}" rx="14" fill="{WEB}" stroke="{WEBCHIP}" stroke-width="2"/>',
-     f'<text x="28" y="40" font-size="18" fill="{INK}"><tspan font-weight="bold">The Web</tspan>'
-     ' · a network of clients and servers that share one contract</text>']
+     ]
 cx = 28
 for n in WEB_NFPS:
     w = 14 + 8.2 * len(n)
-    o.append(f'<rect x="{cx}" y="54" width="{w}" height="24" rx="12" fill="{WEBCHIP}"/>')
-    o.append(f'<text x="{cx + w / 2}" y="71" text-anchor="middle" font-size="14" fill="white">{escape(n)}</text>')
+    o.append(f'<rect x="{cx}" y="24" width="{w}" height="24" rx="12" fill="{WEBCHIP}"/>')
+    o.append(f'<text x="{cx + w / 2}" y="41" text-anchor="middle" font-size="14" fill="white">{escape(n)}</text>')
     cx += w + 8
-o.append(f'<text x="{cx + 6}" y="71" font-size="14" font-style="italic" fill="{INK}">+ classic Web links, no further guarantees</text>')
+o.append(f'<text x="{cx + 6}" y="41" font-size="14" font-style="italic" fill="{INK}">+ classic Web links, no further guarantees</text>')
 
 links, nodes = [], []      # links drawn first, nodes on top
 island_nodes = []
 for k, (name, sub, added, traded) in enumerate(ISLANDS):
     x = ix0 + k * (IW + GAP)
-    ny = TOP + IH - 46
-    pts = [(x + 40, ny + 14), (x + IW / 2, ny - 22), (x + IW - 40, ny + 14)]
+    ny = TOP + IH - 40
+    pts = [(x + 40, ny + 12), (x + IW / 2, ny - 14), (x + IW - 40, ny + 12)]
     island_nodes.append(pts)
 # outside nodes: a dense mesh below the islands and in the gaps between them, with links
 # running off both edges, so that the Web reads as much larger than the islands
@@ -60,7 +61,7 @@ ROWS, COLS = 4, 24
 for r in range(ROWS):
     for c in range(COLS):
         out_low.append((30 + (c + 0.5 * (r % 2)) * (W - 60) / (COLS - 0.5) + rng.uniform(-9, 9),
-                        TOP + IH + 26 + r * 30 + rng.uniform(-7, 7)))
+                        TOP + IH + MESH0 + r * ROWGAP + rng.uniform(-6, 6)))
 def near(p, pool, n):
     return sorted((q for q in pool if q != p), key=lambda q: (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2)[:n]
 seen = set()
@@ -93,7 +94,7 @@ for kind, a, b in links:
 for k, (name, sub, added, traded) in enumerate(ISLANDS):
     x = ix0 + k * (IW + GAP)
     o.append(f'<rect x="{x}" y="{TOP}" width="{IW}" height="{IH}" rx="22" fill="{SAND}" stroke="{SHORE}" stroke-width="2"/>')
-    o.append(f'<text x="{x + IW / 2}" y="{TOP + 25}" text-anchor="middle" font-size="18" font-weight="bold" fill="{INK}">{escape(name)}</text>')
+    o.append(f'<text x="{x + IW / 2}" y="{TOP + 25}" text-anchor="middle" font-size="16" font-weight="bold" fill="{INK}">{escape(name)}</text>')
     for li, line in enumerate(sub):
         o.append(f'<text x="{x + IW / 2}" y="{TOP + 44 + 16 * li}" text-anchor="middle" font-size="14" font-style="italic" fill="{INK}">{escape(line)}</text>')
     y = TOP + 72
@@ -116,7 +117,7 @@ for k, (name, sub, added, traded) in enumerate(ISLANDS):
 for (px, py) in out_mid + out_low:
     o.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="{NODE_OUT}" stroke="white" stroke-width="1.5"/>')
 # legend
-ly = H - 34
+ly = LEGEND_Y
 o.append(f'<line x1="40" y1="{ly}" x2="80" y2="{ly}" stroke="{LINK_OUT}" stroke-width="1.6"/>')
 o.append(f'<text x="88" y="{ly + 5}" font-size="14" fill="{INK}">Web contract</text>')
 o.append(f'<line x1="210" y1="{ly}" x2="250" y2="{ly}" stroke="{SEL}" stroke-width="4"/>')

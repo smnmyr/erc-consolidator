@@ -129,7 +129,7 @@ additional request are assessed in evaluation.
   €1.54M. With Bekavac in kind, it funds Postdoc A, PhD 1,
   PhD 2, and a reduced engineer, and drops Postdoc B and PhD 3, so
   Island L rests on Bekavac alone through M19,<!-- was: Island L rests on Bekavac alone through M20, --> which weakens WP5 and
-  the SH2 cross-panel case.
+  the legal validation of Island L.<!-- was: which weakens WP5 and the SH2 cross-panel case. -->
 
 Personnel dominates because the project's cost is people-time on
 protocol design, proofs, and two long-running field deployments. The

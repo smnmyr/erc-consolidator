@@ -3,7 +3,7 @@
 Lessons from talks by ERC grantees, distilled from slide screenshots the PI
 collected in October 2026 (`draft/screenshots.docx`), with the PI's own notes
 on them. They apply to StG, CoG, and AdG applications. For the evaluation
-rules themselves, see `proposal-skills.md` §1 and §10; this file adds what the
+rules themselves, see proposal-writing §1 and §10; this file adds what the
 grantees found decisive.
 
 ## The idea
