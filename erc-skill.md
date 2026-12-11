@@ -1,7 +1,7 @@
 # ERC Skill: What Successful Grantees Say
 
 Lessons from talks by ERC grantees, distilled from slide screenshots the PI
-collected in October 2026 (`draft/screenshots.docx`), with the PI's own notes
+collected in October 2026 (`sources/screenshots.docx`), with the PI's own notes
 on them. They apply to StG, CoG, and AdG applications. For the evaluation
 rules themselves, see proposal-writing §1 and §10; this file adds what the
 grantees found decisive.
@@ -126,4 +126,4 @@ grantees found decisive.
 - The CV should name the few publications that bear on ISLANDS and say what
   each demonstrates, rather than counting outputs.
 - For Step 2: assemble a mock panel from the PE6 panel list
-  (`ERC-2025-CoG-panel-members.pdf`) and start a question bank early.
+  (`sources/ERC-2025-CoG-panel-members.pdf`) and start a question bank early.
